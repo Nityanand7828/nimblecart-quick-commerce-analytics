@@ -1,0 +1,31 @@
+customer_id,signup_date,home_store_id,city,age,gender,acquisition_channel,is_nimblepass_member,age_group
+C100001,2025-10-04,DS-MUM-02,Mumbai,51,Male,Referral,No,45-54
+C100002,2025-07-13,DS-BLR-04,Bengaluru,29,Male,Instagram Ads,No,25-34
+C100003,2025-03-27,DS-BLR-05,Bengaluru,37,Male,Organic,No,35-44
+C100004,2024-12-28,DS-CHE-02,Chennai,34,Female,Offline Flyers,No,25-34
+C100005,2025-01-15,DS-DEL-02,Delhi NCR,24,Female,Organic,Yes,18-24
+C100006,2025-07-22,DS-MUM-03,Mumbai,27,Female,Influencer,Yes,25-34
+C100007,2024-03-15,DS-HYD-03,Hyderabad,25,Female,Organic,No,25-34
+C100008,2025-01-28,DS-BLR-02,Bengaluru,38,Not specified,Offline Flyers,No,35-44
+C100009,2024-04-22,DS-PUN-03,Pune,18,Female,Google Ads,No,18-24
+C100010,2024-05-25,DS-PUN-01,Pune,31,Female,Instagram Ads,No,25-34
+C100011,2025-02-27,DS-DEL-03,Delhi NCR,18,Male,Referral,Yes,18-24
+C100012,2025-09-02,DS-DEL-03,Delhi NCR,46,Male,Influencer,No,45-54
+C100013,2025-12-08,DS-MUM-01,Mumbai,35,Male,Instagram Ads,Yes,35-44
+C100014,2024-06-19,DS-BLR-02,Bengaluru,36,Male,Organic,No,35-44
+C100015,2024-07-31,DS-PUN-02,Pune,29,Male,Instagram Ads,Yes,25-34
+C100016,2024-08-20,DS-DEL-01,Delhi NCR,29,Male,Influencer,No,25-34
+C100017,2024-11-01,DS-HYD-02,Hyderabad,38,Female,Google Ads,No,35-44
+C100018,2025-11-20,DS-BLR-05,Bengaluru,18,Male,Organic,No,18-24
+C100019,2025-12-18,DS-DEL-04,Delhi NCR,23,Female,Instagram Ads,No,18-24
+C100020,2025-06-11,DS-BLR-02,Bengaluru,47,Male,Offline Flyers,Yes,45-54
+C100021,2025-09-26,DS-HYD-03,Hyderabad,46,Female,Google Ads,No,45-54
+C100022,2024-11-18,DS-HYD-02,Hyderabad,22,Male,Google Ads,No,18-24
+C100023,2025-03-15,DS-PUN-03,Pune,18,Male,Instagram Ads,No,18-24
+C100024,2025-06-04,DS-CHE-01,Chennai,27,Female,Influencer,No,25-34
+C100025,2024-07-28,DS-MUM-02,Mumbai,30,Female,Instagram Ads,No,25-34
+C100026,2024-11-24,DS-DEL-03,Delhi NCR,31,Male,Organic,No,25-34
+C100027,2025-07-21,DS-BLR-02,Bengaluru,32,Female,Instagram Ads,No,25-34
+C100028,2025-09-25,DS-MUM-01,Mumbai,32,Male,Referral,No,25-34
+C100029,2025-08-17,DS-MUM-03,Mumbai,30,Male,Organic,No,25-34
+C100030,2024-08-29,DS-PUN-01,Pune,44,Female,Influencer,No,35-44

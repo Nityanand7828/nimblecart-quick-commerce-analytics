@@ -1,0 +1,31 @@
+product_id,product_name,category,sub_category,brand,is_private_label,mrp_inr,cost_price_inr
+P1001,Nimble Fresh Fresh Fruits Regular,Fruits & Vegetables,Fresh Fruits,Nimble Fresh,Yes,35.0,22.06
+P1002,Nimble Fresh Fresh Vegetables Premium,Fruits & Vegetables,Fresh Vegetables,Nimble Fresh,Yes,115.0,79.39
+P1003,Nimble Fresh Exotics Value Pack,Fruits & Vegetables,Exotics,Nimble Fresh,Yes,30.0,20.72
+P1004,Nimble Fresh Herbs & Leafy Classic,Fruits & Vegetables,Herbs & Leafy,Nimble Fresh,Yes,55.0,37.81
+P1005,FarmFirst Fresh Fruits Family Pack,Fruits & Vegetables,Fresh Fruits,FarmFirst,No,80.0,62.28
+P1006,FarmFirst Fresh Vegetables Mini,Fruits & Vegetables,Fresh Vegetables,FarmFirst,No,65.0,50.66
+P1007,FarmFirst Exotics Regular,Fruits & Vegetables,Exotics,FarmFirst,No,25.0,19.71
+P1008,Nimble Fresh Herbs & Leafy Premium,Fruits & Vegetables,Herbs & Leafy,Nimble Fresh,Yes,35.0,23.59
+P1009,GreenRoot Fresh Fruits Value Pack,Fruits & Vegetables,Fresh Fruits,GreenRoot,No,135.0,106.29
+P1010,FarmFirst Fresh Vegetables Classic,Fruits & Vegetables,Fresh Vegetables,FarmFirst,No,25.0,19.38
+P1011,FarmFirst Exotics Family Pack,Fruits & Vegetables,Exotics,FarmFirst,No,140.0,101.35
+P1012,GreenRoot Herbs & Leafy Mini,Fruits & Vegetables,Herbs & Leafy,GreenRoot,No,20.0,15.74
+P1013,GreenRoot Fresh Fruits Regular,Fruits & Vegetables,Fresh Fruits,GreenRoot,No,60.0,44.91
+P1014,FarmFirst Fresh Vegetables Premium,Fruits & Vegetables,Fresh Vegetables,FarmFirst,No,45.0,34.06
+P1015,Nimble Fresh Exotics Value Pack,Fruits & Vegetables,Exotics,Nimble Fresh,Yes,50.0,34.21
+P1016,Nimble Fresh Herbs & Leafy Classic,Fruits & Vegetables,Herbs & Leafy,Nimble Fresh,Yes,110.0,76.08
+P1017,GreenRoot Fresh Fruits Family Pack,Fruits & Vegetables,Fresh Fruits,GreenRoot,No,110.0,83.08
+P1018,FarmFirst Fresh Vegetables Mini,Fruits & Vegetables,Fresh Vegetables,FarmFirst,No,30.0,22.72
+P1019,GreenRoot Exotics Regular,Fruits & Vegetables,Exotics,GreenRoot,No,20.0,15.27
+P1020,FarmFirst Herbs & Leafy Premium,Fruits & Vegetables,Herbs & Leafy,FarmFirst,No,80.0,60.22
+P1021,Nimble Fresh Fresh Fruits Value Pack,Fruits & Vegetables,Fresh Fruits,Nimble Fresh,Yes,115.0,80.38
+P1022,Nimble Fresh Fresh Vegetables Classic,Fruits & Vegetables,Fresh Vegetables,Nimble Fresh,Yes,35.0,23.19
+P1023,FarmFirst Exotics Family Pack,Fruits & Vegetables,Exotics,FarmFirst,No,60.0,47.27
+P1024,GreenRoot Herbs & Leafy Mini,Fruits & Vegetables,Herbs & Leafy,GreenRoot,No,135.0,106.43
+P1025,FarmFirst Fresh Fruits Regular,Fruits & Vegetables,Fresh Fruits,FarmFirst,No,105.0,76.62
+P1026,Nimble Fresh Fresh Vegetables Premium,Fruits & Vegetables,Fresh Vegetables,Nimble Fresh,Yes,25.0,16.68
+P1027,Nimble Fresh Exotics Value Pack,Fruits & Vegetables,Exotics,Nimble Fresh,Yes,45.0,33.52
+P1028,GreenRoot Herbs & Leafy Classic,Fruits & Vegetables,Herbs & Leafy,GreenRoot,No,55.0,41.19
+P1029,GreenRoot Fresh Fruits Family Pack,Fruits & Vegetables,Fresh Fruits,GreenRoot,No,40.0,30.5
+P1030,GreenRoot Fresh Vegetables Mini,Fruits & Vegetables,Fresh Vegetables,GreenRoot,No,145.0,103.73

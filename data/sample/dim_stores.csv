@@ -1,0 +1,31 @@
+store_id,store_name,city,locality,state,city_tier,open_date,area_sqft
+DS-BLR-01,NimbleCart Koramangala,Bengaluru,Koramangala,Karnataka,Tier 1,2023-03-25,4000
+DS-BLR-02,NimbleCart Indiranagar,Bengaluru,Indiranagar,Karnataka,Tier 1,2023-09-19,4000
+DS-BLR-03,NimbleCart HSR Layout,Bengaluru,HSR Layout,Karnataka,Tier 1,2023-10-01,3500
+DS-BLR-04,NimbleCart Whitefield,Bengaluru,Whitefield,Karnataka,Tier 1,2023-10-23,4000
+DS-BLR-05,NimbleCart Hebbal,Bengaluru,Hebbal,Karnataka,Tier 1,2023-09-03,4000
+DS-MUM-01,NimbleCart Andheri West,Mumbai,Andheri West,Maharashtra,Tier 1,2023-11-09,3500
+DS-MUM-02,NimbleCart Powai,Mumbai,Powai,Maharashtra,Tier 1,2023-07-06,2500
+DS-MUM-03,NimbleCart Bandra,Mumbai,Bandra,Maharashtra,Tier 1,2023-08-21,3500
+DS-MUM-04,NimbleCart Thane West,Mumbai,Thane West,Maharashtra,Tier 1,2023-05-05,3500
+DS-DEL-01,NimbleCart Saket,Delhi NCR,Saket,Delhi,Tier 1,2023-07-08,3500
+DS-DEL-02,NimbleCart Dwarka,Delhi NCR,Dwarka,Delhi,Tier 1,2023-06-29,3500
+DS-DEL-03,NimbleCart Gurugram Sec 49,Delhi NCR,Gurugram Sec 49,Delhi,Tier 1,2023-03-25,3500
+DS-DEL-04,NimbleCart Noida Sec 62,Delhi NCR,Noida Sec 62,Delhi,Tier 1,2023-11-28,4000
+DS-DEL-05,NimbleCart Rohini,Delhi NCR,Rohini,Delhi,Tier 1,2023-04-04,3500
+DS-HYD-01,NimbleCart Gachibowli,Hyderabad,Gachibowli,Telangana,Tier 1,2023-05-31,2500
+DS-HYD-02,NimbleCart Madhapur,Hyderabad,Madhapur,Telangana,Tier 1,2023-11-13,2500
+DS-HYD-03,NimbleCart Kukatpally,Hyderabad,Kukatpally,Telangana,Tier 1,2023-08-14,3000
+DS-PUN-01,NimbleCart Baner,Pune,Baner,Maharashtra,Tier 1,2023-07-04,3000
+DS-PUN-02,NimbleCart Hinjewadi,Pune,Hinjewadi,Maharashtra,Tier 1,2023-03-22,2500
+DS-PUN-03,NimbleCart Wakad,Pune,Wakad,Maharashtra,Tier 1,2023-07-06,4000
+DS-CHE-01,NimbleCart Velachery,Chennai,Velachery,Tamil Nadu,Tier 1,2024-04-17,2500
+DS-CHE-02,NimbleCart Anna Nagar,Chennai,Anna Nagar,Tamil Nadu,Tier 1,2024-04-23,2500
+DS-KOL-01,NimbleCart Salt Lake,Kolkata,Salt Lake,West Bengal,Tier 1,2024-04-15,3500
+DS-KOL-02,NimbleCart New Town,Kolkata,New Town,West Bengal,Tier 1,2024-03-05,3000
+DS-JAI-01,NimbleCart Malviya Nagar,Jaipur,Malviya Nagar,Rajasthan,Tier 2,2024-11-23,3000
+DS-JAI-02,NimbleCart Vaishali Nagar,Jaipur,Vaishali Nagar,Rajasthan,Tier 2,2024-09-22,2500
+DS-LKO-01,NimbleCart Gomti Nagar,Lucknow,Gomti Nagar,Uttar Pradesh,Tier 2,2024-10-20,3500
+DS-LKO-02,NimbleCart Hazratganj,Lucknow,Hazratganj,Uttar Pradesh,Tier 2,2024-07-22,3500
+DS-IDR-01,NimbleCart Vijay Nagar,Indore,Vijay Nagar,Madhya Pradesh,Tier 2,2024-10-06,3000
+DS-BPL-01,NimbleCart Arera Colony,Bhopal,Arera Colony,Madhya Pradesh,Tier 2,2025-02-15,3000
