@@ -1,0 +1,302 @@
+// =====================================================================
+// NimbleCart Quick-Commerce Analytics  |  Power BI DAX measures
+// Put all measures in a blank table called "_Measures" (Home > Enter data).
+// Folder names below match the Display Folders used in the report.
+// Expected values (all filters cleared) are in powerbi/data_model.md.
+// =====================================================================
+
+
+// ---------------------------------------------------------------- 1. Sales
+Total Orders = COUNTROWS ( fact_orders )
+
+Delivered Orders =
+CALCULATE ( COUNTROWS ( fact_orders ), fact_orders[order_status] = "Delivered" )
+
+Cancelled Orders =
+CALCULATE ( COUNTROWS ( fact_orders ), fact_orders[order_status] = "Cancelled" )
+
+Cancellation Rate % = DIVIDE ( [Cancelled Orders], [Total Orders] )
+
+GMV =
+CALCULATE ( SUM ( fact_orders[gross_item_value_inr] ), fact_orders[order_status] = "Delivered" )
+
+Net Revenue =
+CALCULATE ( SUM ( fact_orders[net_revenue_inr] ), fact_orders[order_status] = "Delivered" )
+
+AOV = DIVIDE ( [Net Revenue], [Delivered Orders] )
+
+Coupon Discount =
+CALCULATE ( SUM ( fact_orders[coupon_discount_inr] ), fact_orders[order_status] = "Delivered" )
+
+Discount % of GMV = DIVIDE ( [Coupon Discount], [GMV] )
+
+Units Sold =
+CALCULATE ( SUM ( fact_order_items[quantity] ), fact_orders[order_status] = "Delivered" )
+
+Items per Order = DIVIDE ( [Units Sold], [Delivered Orders] )
+
+
+// ---------------------------------------------------------------- 2. Profitability
+COGS =
+CALCULATE ( SUM ( fact_orders[cogs_inr] ), fact_orders[order_status] = "Delivered" )
+
+Gross Profit =
+CALCULATE ( SUM ( fact_orders[gross_profit_inr] ), fact_orders[order_status] = "Delivered" )
+
+Gross Margin % = DIVIDE ( [Gross Profit], [Net Revenue] )
+
+Contribution Margin =
+CALCULATE ( SUM ( fact_orders[contribution_margin_inr] ), fact_orders[order_status] = "Delivered" )
+
+Contribution Margin % = DIVIDE ( [Contribution Margin], [Net Revenue] )
+
+Contribution per Order = DIVIDE ( [Contribution Margin], [Delivered Orders] )
+
+// Item-level margin, used on the category page (product cost from line items)
+Item Revenue =
+CALCULATE ( SUM ( fact_order_items[line_total_inr] ), fact_orders[order_status] = "Delivered" )
+
+Item Cost =
+CALCULATE ( SUM ( fact_order_items[line_cost_inr] ), fact_orders[order_status] = "Delivered" )
+
+Item Gross Margin % = DIVIDE ( [Item Revenue] - [Item Cost], [Item Revenue] )
+
+Private Label Share % =
+DIVIDE (
+    CALCULATE ( [Item Revenue], dim_products[is_private_label] = "Yes" ),
+    [Item Revenue]
+)
+
+Refund Amount = SUM ( fact_refunds[refund_amount_inr] )
+
+// Refund rate against item revenue of the same products (works on the category page)
+Refund Rate % = DIVIDE ( [Refund Amount], [Item Revenue] )
+
+
+// ---------------------------------------------------------------- 3. Time intelligence
+// dim_date must be marked as a Date table (Table tools > Mark as date table)
+Revenue PY =
+CALCULATE ( [Net Revenue], SAMEPERIODLASTYEAR ( dim_date[date] ) )
+
+Revenue YoY % = DIVIDE ( [Net Revenue] - [Revenue PY], [Revenue PY] )
+
+Revenue PM =
+CALCULATE ( [Net Revenue], DATEADD ( dim_date[date], -1, MONTH ) )
+
+Revenue MoM % = DIVIDE ( [Net Revenue] - [Revenue PM], [Revenue PM] )
+
+Revenue YTD = TOTALYTD ( [Net Revenue], dim_date[date] )
+
+Revenue YTD PY =
+CALCULATE ( [Revenue YTD], SAMEPERIODLASTYEAR ( dim_date[date] ) )
+
+Revenue MTD = TOTALMTD ( [Net Revenue], dim_date[date] )
+
+Revenue Running Total =
+CALCULATE (
+    [Net Revenue],
+    FILTER ( ALL ( dim_date[date] ), dim_date[date] <= MAX ( dim_date[date] ) )
+)
+
+Revenue 3M Rolling Avg =
+DIVIDE (
+    CALCULATE ( [Net Revenue], DATESINPERIOD ( dim_date[date], MAX ( dim_date[date] ), -3, MONTH ) ),
+    3
+)
+
+Orders YoY % =
+VAR PY = CALCULATE ( [Delivered Orders], SAMEPERIODLASTYEAR ( dim_date[date] ) )
+RETURN DIVIDE ( [Delivered Orders] - PY, PY )
+
+CM % PY =
+CALCULATE ( [Contribution Margin %], SAMEPERIODLASTYEAR ( dim_date[date] ) )
+
+CM % Change (pts) = ( [Contribution Margin %] - [CM % PY] ) * 100
+
+
+// ---------------------------------------------------------------- 4. Delivery operations
+Avg Delivery Minutes = AVERAGE ( fact_deliveries[actual_delivery_minutes] )
+
+Timed Deliveries =
+CALCULATE ( COUNTROWS ( fact_deliveries ), NOT ISBLANK ( fact_deliveries[is_on_time] ) )
+
+On-time Deliveries =
+CALCULATE ( COUNTROWS ( fact_deliveries ), fact_deliveries[is_on_time] = 1 )
+
+On-time % = DIVIDE ( [On-time Deliveries], [Timed Deliveries] )
+
+Late Deliveries = [Timed Deliveries] - [On-time Deliveries]
+
+Avg Rating = AVERAGE ( fact_deliveries[customer_rating] )
+
+Rating On-time =
+CALCULATE ( [Avg Rating], fact_deliveries[is_on_time] = 1 )
+
+Rating Late =
+CALCULATE ( [Avg Rating], fact_deliveries[is_on_time] = 0 )
+
+Rating Gap (On-time minus Late) = [Rating On-time] - [Rating Late]
+
+On-time Gap to Target (85%) = [On-time %] - 0.85
+
+Cancelled GMV =
+CALCULATE ( SUM ( fact_orders[gross_item_value_inr] ), fact_orders[order_status] = "Cancelled" )
+
+// Conditional formatting helper: bar colour for the store chart
+On-time Bar Colour =
+IF ( [On-time %] < 0.60, "#F47230", "#257DE0" )
+
+Store Rank by On-time % =
+RANKX ( ALL ( dim_stores[store_name] ), [On-time %], , ASC, DENSE )
+
+
+// ---------------------------------------------------------------- 5. Customers
+Active Customers =
+CALCULATE ( DISTINCTCOUNT ( fact_orders[customer_id] ), fact_orders[order_status] = "Delivered" )
+
+New Customers =
+CALCULATE ( DISTINCTCOUNT ( fact_orders[customer_id] ), fact_orders[is_first_order] = "Yes" )
+
+Repeat Customers =
+COUNTROWS (
+    FILTER (
+        VALUES ( fact_orders[customer_id] ),
+        CALCULATE ( [Delivered Orders] ) >= 2
+    )
+)
+
+Repeat Rate % = DIVIDE ( [Repeat Customers], [Active Customers] )
+
+Orders per Customer = DIVIDE ( [Delivered Orders], [Active Customers] )
+
+Revenue per Customer = DIVIDE ( [Net Revenue], [Active Customers] )
+
+Member Revenue Share % =
+DIVIDE (
+    CALCULATE ( [Net Revenue], dim_customers[is_nimblepass_member] = "Yes" ),
+    [Net Revenue]
+)
+
+// Lifetime repeat rate of customers whose FIRST order was delivered late
+Repeat Rate - First Order Late =
+VAR LateOrders =
+    CALCULATETABLE ( VALUES ( fact_deliveries[order_id] ), fact_deliveries[is_on_time] = 0, ALL ( dim_date ) )
+VAR Customers =
+    CALCULATETABLE (
+        VALUES ( fact_orders[customer_id] ),
+        fact_orders[is_first_order] = "Yes",
+        TREATAS ( LateOrders, fact_orders[order_id] ),
+        ALL ( dim_date )
+    )
+VAR Repeaters =
+    COUNTROWS ( FILTER ( Customers, CALCULATE ( [Delivered Orders], ALL ( dim_date ) ) >= 2 ) )
+RETURN
+    DIVIDE ( Repeaters, COUNTROWS ( Customers ) )
+
+Repeat Rate - First Order On-time =
+VAR OnTimeOrders =
+    CALCULATETABLE ( VALUES ( fact_deliveries[order_id] ), fact_deliveries[is_on_time] = 1, ALL ( dim_date ) )
+VAR Customers =
+    CALCULATETABLE (
+        VALUES ( fact_orders[customer_id] ),
+        fact_orders[is_first_order] = "Yes",
+        TREATAS ( OnTimeOrders, fact_orders[order_id] ),
+        ALL ( dim_date )
+    )
+VAR Repeaters =
+    COUNTROWS ( FILTER ( Customers, CALCULATE ( [Delivered Orders], ALL ( dim_date ) ) >= 2 ) )
+RETURN
+    DIVIDE ( Repeaters, COUNTROWS ( Customers ) )
+
+// Share of revenue from the top 20% of customers (Pareto check)
+Top 20% Customer Revenue Share =
+VAR CustRevenue =
+    ADDCOLUMNS ( VALUES ( dim_customers[customer_id] ), "@rev", [Net Revenue] )
+VAR TopN =
+    TOPN ( ROUND ( COUNTROWS ( CustRevenue ) * 0.2, 0 ), CustRevenue, [@rev], DESC )
+RETURN
+    DIVIDE ( SUMX ( TopN, [@rev] ), SUMX ( CustRevenue, [@rev] ) )
+
+
+// ---------------------------------------------------------------- 6. Marketing
+// Needs the dim_channel table (see data_model.md) related to
+// dim_customers[acquisition_channel] and fact_marketing_spend[channel]
+Marketing Spend = SUM ( fact_marketing_spend[spend_inr] )
+
+Customers Acquired = COUNTROWS ( dim_customers )
+
+CAC = DIVIDE ( [Marketing Spend], [Customers Acquired] )
+
+Contribution per Acquired Customer = DIVIDE ( [Contribution Margin], [Customers Acquired] )
+
+Value to CAC Ratio = DIVIDE ( [Contribution per Acquired Customer], [CAC] )
+
+Coupon Orders =
+CALCULATE ( [Delivered Orders], fact_orders[coupon_code] <> "No Coupon" )
+
+Coupon Order Share % = DIVIDE ( [Coupon Orders], [Delivered Orders] )
+
+
+// ---------------------------------------------------------------- 7. Dynamic text for titles and cards
+Title - Executive =
+"Net revenue " & FORMAT ( [Net Revenue] / 10000000, "0.00" ) & " Cr  |  YoY "
+    & FORMAT ( [Revenue YoY %], "+0.0%;-0.0%" ) & "  |  CM " & FORMAT ( [Contribution Margin %], "0.0%" )
+
+Revenue (Cr) Label = "₹" & FORMAT ( [Net Revenue] / 10000000, "0.00" ) & " Cr"
+
+YoY Arrow =
+VAR g = [Revenue YoY %]
+RETURN IF ( ISBLANK ( g ), BLANK (), IF ( g >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( g ), "0.0%" ) & " vs last year" )
+
+
+// =====================================================================
+// CALCULATED COLUMNS (add on the table named in the comment)
+// =====================================================================
+
+// --- dim_customers: RFM scoring (snapshot date 1-Jan-2026)
+// Recency Days =
+// VAR LastOrder = CALCULATE ( MAX ( fact_orders[order_date] ), fact_orders[order_status] = "Delivered" )
+// RETURN IF ( ISBLANK ( LastOrder ), BLANK (), DATEDIFF ( LastOrder, DATE ( 2026, 1, 1 ), DAY ) )
+//
+// Frequency = CALCULATE ( COUNTROWS ( fact_orders ), fact_orders[order_status] = "Delivered" )
+//
+// Monetary = CALCULATE ( SUM ( fact_orders[net_revenue_inr] ), fact_orders[order_status] = "Delivered" )
+//
+// R Score =
+// VAR r = dim_customers[Recency Days]
+// RETURN IF ( ISBLANK ( r ), BLANK (),
+//     SWITCH ( TRUE (),
+//         r <= PERCENTILEX.INC ( FILTER ( dim_customers, NOT ISBLANK ( dim_customers[Recency Days] ) ), dim_customers[Recency Days], 0.2 ), 5,
+//         r <= PERCENTILEX.INC ( FILTER ( dim_customers, NOT ISBLANK ( dim_customers[Recency Days] ) ), dim_customers[Recency Days], 0.4 ), 4,
+//         r <= PERCENTILEX.INC ( FILTER ( dim_customers, NOT ISBLANK ( dim_customers[Recency Days] ) ), dim_customers[Recency Days], 0.6 ), 3,
+//         r <= PERCENTILEX.INC ( FILTER ( dim_customers, NOT ISBLANK ( dim_customers[Recency Days] ) ), dim_customers[Recency Days], 0.8 ), 2,
+//         1 ) )
+//
+// F Score = (same pattern on Frequency, but higher value = higher score)
+//
+// RFM Segment =
+// SWITCH ( TRUE (),
+//     ISBLANK ( dim_customers[R Score] ), "No delivered order",
+//     dim_customers[R Score] >= 4 && dim_customers[F Score] >= 4, "Champions",
+//     dim_customers[R Score] >= 3 && dim_customers[F Score] >= 3, "Loyal Customers",
+//     dim_customers[R Score] >= 4 && dim_customers[F Score] <= 2, "New / Promising",
+//     dim_customers[R Score] <= 2 && dim_customers[F Score] >= 3, "At Risk",
+//     dim_customers[R Score] = 3 && dim_customers[F Score] <= 2, "Need Attention",
+//     "Hibernating / Lost" )
+//
+// --- dim_customers: cohort month
+// Cohort Month = FORMAT ( CALCULATE ( MIN ( fact_orders[order_date] ), fact_orders[order_status] = "Delivered" ), "YYYY-MM" )
+//
+// --- fact_orders: delay bucket for the operations page
+// Order Hour Band =
+// SWITCH ( TRUE (),
+//     fact_orders[order_hour] < 6, "Late night (0-5)",
+//     fact_orders[order_hour] < 12, "Morning (6-11)",
+//     fact_orders[order_hour] < 18, "Afternoon (12-17)",
+//     "Evening (18-23)" )
+//
+// =====================================================================
+// CALCULATED TABLE
+// =====================================================================
+// dim_channel =
+// DISTINCT ( UNION ( VALUES ( dim_customers[acquisition_channel] ), VALUES ( fact_marketing_spend[channel] ) ) )
