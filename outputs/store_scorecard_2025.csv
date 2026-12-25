@@ -1,0 +1,32 @@
+store_id,store_name,city,city_tier,net_revenue,orders,contribution,on_time_pct,avg_delivery_min,avg_rating,cancel_rate
+DS-PUN-03,NimbleCart Wakad,Pune,Tier 1,1372752.72,2316,76835.68,45.84,15.09,3.88,7.25
+DS-PUN-02,NimbleCart Hinjewadi,Pune,Tier 1,1385047.79,2308,74677.21,50.89,14.7,3.91,6.48
+DS-DEL-03,NimbleCart Gurugram Sec 49,Delhi NCR,Tier 1,1855247.51,3042,143088.9,56.28,11.05,4.03,3.64
+DS-MUM-01,NimbleCart Andheri West,Mumbai,Tier 1,1913016.36,3137,112578.36,60.61,12.88,4.07,4.48
+DS-BPL-01,NimbleCart Arera Colony,Bhopal,Tier 2,776771.03,1338,44874.77,68.79,12.0,4.13,3.46
+DS-KOL-01,NimbleCart Salt Lake,Kolkata,Tier 1,1193606.06,1960,95653.89,69.17,9.38,4.12,3.5
+DS-MUM-03,NimbleCart Bandra,Mumbai,Tier 1,1808098.64,2914,138619.66,69.84,9.96,4.16,2.7
+DS-CHD-01,NimbleCart Sector 17,Chandigarh,Tier 2,561268.09,959,39013.05,70.32,9.96,4.17,4.39
+DS-BLR-01,NimbleCart Koramangala,Bengaluru,Tier 1,2357014.34,3877,166291.12,71.15,10.31,4.16,3.05
+DS-KOL-02,NimbleCart New Town,Kolkata,Tier 1,1233864.08,2109,95037.22,72.27,10.53,4.17,2.54
+DS-LKO-02,NimbleCart Hazratganj,Lucknow,Tier 2,777779.25,1353,58628.06,72.44,10.08,4.15,4.38
+DS-HYD-01,NimbleCart Gachibowli,Hyderabad,Tier 1,1826451.5,3040,141937.79,73.85,9.14,4.18,3.25
+DS-BLR-04,NimbleCart Whitefield,Bengaluru,Tier 1,2554969.63,4259,182775.27,74.45,10.6,4.18,3.49
+DS-PUN-01,NimbleCart Baner,Pune,Tier 1,1697125.94,2772,112619.3,74.86,11.6,4.2,3.65
+DS-BLR-05,NimbleCart Hebbal,Bengaluru,Tier 1,2306927.18,3778,172754.69,75.21,9.19,4.24,2.43
+DS-DEL-02,NimbleCart Dwarka,Delhi NCR,Tier 1,1902648.21,3078,138635.61,76.12,9.96,4.23,3.24
+DS-DEL-05,NimbleCart Rohini,Delhi NCR,Tier 1,1802681.38,3068,119159.66,76.55,10.91,4.23,6.03
+DS-JAI-01,NimbleCart Malviya Nagar,Jaipur,Tier 2,888438.24,1497,66205.92,77.49,10.12,4.18,4.77
+DS-BLR-03,NimbleCart HSR Layout,Bengaluru,Tier 1,2169124.47,3473,142384.73,78.73,10.76,4.25,3.9
+DS-MUM-02,NimbleCart Powai,Mumbai,Tier 1,2313321.18,3755,178328.9,79.21,9.72,4.25,3.12
+DS-HYD-02,NimbleCart Madhapur,Hyderabad,Tier 1,2132247.02,3503,147594.04,79.41,10.33,4.24,3.53
+DS-DEL-01,NimbleCart Saket,Delhi NCR,Tier 1,1937761.61,3242,128479.48,79.48,10.59,4.28,3.54
+DS-MUM-04,NimbleCart Thane West,Mumbai,Tier 1,2442399.74,3999,185126.56,80.09,8.7,4.25,3.1
+DS-IDR-01,NimbleCart Vijay Nagar,Indore,Tier 2,881837.17,1423,64621.64,81.14,9.76,4.29,3.59
+DS-DEL-04,NimbleCart Noida Sec 62,Delhi NCR,Tier 1,2416289.94,3904,185127.42,81.52,8.88,4.29,3.56
+DS-JAI-02,NimbleCart Vaishali Nagar,Jaipur,Tier 2,1121363.07,1844,80806.21,81.58,9.75,4.29,3.56
+DS-HYD-03,NimbleCart Kukatpally,Hyderabad,Tier 1,1760612.28,2972,133262.15,81.65,8.54,4.28,3.73
+DS-BLR-02,NimbleCart Indiranagar,Bengaluru,Tier 1,2452930.57,4114,167615.96,82.1,10.38,4.24,3.36
+DS-CHE-01,NimbleCart Velachery,Chennai,Tier 1,1290472.88,2137,90227.25,82.28,9.26,4.29,2.82
+DS-CHE-02,NimbleCart Anna Nagar,Chennai,Tier 1,1405567.13,2332,99890.87,82.28,9.82,4.29,3.87
+DS-LKO-01,NimbleCart Gomti Nagar,Lucknow,Tier 2,629800.3,1066,42842.69,83.73,10.2,4.3,3.09
